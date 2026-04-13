@@ -30,59 +30,79 @@
     align-items: center;
     justify-content: center;
     padding: 2rem 1rem;
-    overflow-x: hidden;
   }
 
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 39px,
-      rgba(255,255,255,0.025) 39px,
-      rgba(255,255,255,0.025) 40px
-    );
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.025) 39px, rgba(255,255,255,0.025) 40px);
     pointer-events: none;
     z-index: 0;
   }
 
-  .container {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 640px;
-    text-align: center;
+  .container { position: relative; z-index: 1; width: 100%; max-width: 640px; text-align: center; }
+
+  .label { font-size: 0.6rem; letter-spacing: 0.35em; color: var(--red); text-transform: uppercase; margin-bottom: 1.5rem; }
+
+  /* FILTER */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-bottom: 1.25rem;
   }
 
-  .label {
-    font-size: 0.6rem;
-    letter-spacing: 0.35em;
-    color: var(--red);
+  .filter-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
     text-transform: uppercase;
-    margin-bottom: 2rem;
+    width: 100%;
+    margin-bottom: 0.25rem;
   }
 
-  /* MAIN CARD */
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--gray);
+    background: var(--mid);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.12s;
+    user-select: none;
+  }
+
+  .filter-btn:hover { border-color: var(--muted); color: var(--light); }
+
+  .filter-btn.active {
+    background: rgba(236,0,22,0.15);
+    border-color: rgba(236,0,22,0.5);
+    color: var(--red);
+  }
+
+  .filter-btn.all-btn.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+
+  /* CARD */
   .card {
     background: var(--mid);
     border: 1px solid var(--gray);
     border-top: 3px solid var(--red);
     padding: 2rem;
-    position: relative;
     transition: opacity 0.15s;
   }
 
   .card.loading { opacity: 0.35; pointer-events: none; }
 
-  .ds100 {
-    font-size: 0.6rem;
-    letter-spacing: 0.25em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-  }
+  .ds100 { font-size: 0.6rem; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.6rem; }
 
   .station-name {
     font-family: 'DM Serif Display', serif;
@@ -91,372 +111,365 @@
     margin-bottom: 1.5rem;
   }
 
-  .facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--gray);
-    border: 1px solid var(--gray);
-  }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray); border: 1px solid var(--gray); }
 
-  .fact {
-    background: var(--mid);
-    padding: 0.75rem 1rem;
-    text-align: left;
-  }
-
-  .fact-label {
-    font-size: 0.55rem;
-    letter-spacing: 0.2em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-  }
-
+  .fact { background: var(--mid); padding: 0.75rem 1rem; text-align: left; }
+  .fact-label { font-size: 0.55rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.25rem; }
   .fact-value { font-size: 0.8rem; }
   .fact-value.hl { color: var(--red); font-weight: 700; }
   .fact-value.yes { color: #5cb85c; }
   .fact-value.no { color: var(--muted); }
 
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 1.5rem 0 1rem;
-    color: var(--gray);
-    font-size: 0.55rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-  }
-  .divider::before, .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--gray);
-  }
+  .divider { display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0 1rem; color: var(--gray); font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--gray); }
 
-  /* TAGS */
   .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
-
-  .tag {
-    display: inline-block;
-    background: var(--gray);
-    color: var(--muted);
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    padding: 0.2rem 0.55rem;
-    text-transform: uppercase;
-  }
-
-  .tag.fv {
-    background: rgba(236,0,22,0.15);
-    color: var(--red);
-    border: 1px solid rgba(236,0,22,0.3);
-  }
+  .tag { display: inline-block; background: var(--gray); color: var(--muted); font-size: 0.6rem; letter-spacing: 0.1em; padding: 0.2rem 0.55rem; text-transform: uppercase; }
+  .tag.fv { background: rgba(236,0,22,0.15); color: var(--red); border: 1px solid rgba(236,0,22,0.3); }
 
   /* DEPARTURES */
-  .departures-section {
-    margin-top: 0;
-  }
-
-  .dep-row {
-    display: grid;
-    grid-template-columns: 80px 1fr auto auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    background: var(--mid);
-    border-bottom: 1px solid var(--gray);
-    text-align: left;
-    font-size: 0.75rem;
-  }
-
+  .dep-row { display: grid; grid-template-columns: 80px 1fr auto auto; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--mid); border-bottom: 1px solid var(--gray); text-align: left; font-size: 0.75rem; }
   .dep-row:last-child { border-bottom: none; }
 
-  .dep-line {
-    font-weight: 700;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    padding: 0.2rem 0.5rem;
-    text-align: center;
-    background: var(--gray);
-  }
-
-  .dep-line.ice { background: #fff; color: #131313; }
-  .dep-line.ic, .dep-line.ec { background: #fff; color: #131313; }
+  .dep-line { font-weight: 700; font-size: 0.7rem; letter-spacing: 0.05em; padding: 0.2rem 0.5rem; text-align: center; background: var(--gray); }
+  .dep-line.ice, .dep-line.ec, .dep-line.ic { background: #fff; color: #131313; }
   .dep-line.re { background: var(--red); color: #fff; }
   .dep-line.rb { background: #555; color: #fff; }
   .dep-line.s { background: #008d4f; color: #fff; }
-  .dep-line.u { background: #0067b3; color: #fff; }
 
-  .dep-direction {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--light);
-    font-size: 0.72rem;
-  }
-
+  .dep-direction { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--light); font-size: 0.72rem; }
   .dep-time { font-weight: 700; white-space: nowrap; font-size: 0.75rem; }
   .dep-time.delayed { color: var(--orange); }
   .dep-time.ontime { color: #5cb85c; }
   .dep-time.cancelled { color: var(--red); text-decoration: line-through; }
+  .dep-platform { font-size: 0.6rem; color: var(--muted); white-space: nowrap; }
 
-  .dep-platform {
-    font-size: 0.6rem;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-
-  .dep-loading, .dep-error, .dep-empty {
-    padding: 1rem;
-    font-size: 0.7rem;
-    color: var(--muted);
-    text-align: center;
-    background: var(--mid);
-    letter-spacing: 0.1em;
-  }
-
+  .dep-loading, .dep-error, .dep-empty { padding: 1rem; font-size: 0.7rem; color: var(--muted); text-align: center; background: var(--mid); letter-spacing: 0.1em; }
   .dep-error { color: var(--red); }
 
-  /* BUTTON */
-  .btn {
-    margin-top: 1.5rem;
-    background: var(--red);
-    color: white;
-    border: none;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    padding: 1rem 2rem;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
-    width: 100%;
-  }
+  /* EMPTY STATE */
+  .empty-state { padding: 2rem; font-size: 0.75rem; color: var(--muted); }
 
+  /* BTN */
+  .btn { margin-top: 1.5rem; background: var(--red); color: white; border: none; font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; padding: 1rem 2rem; cursor: pointer; transition: background 0.15s, transform 0.1s; width: 100%; }
   .btn:hover { background: #c50013; }
   .btn:active { transform: scale(0.98); }
 
-  #counter {
-    font-size: 0.6rem;
-    color: var(--muted);
-    margin-top: 1.25rem;
-    letter-spacing: 0.1em;
-  }
+  #counter { font-size: 0.6rem; color: var(--muted); margin-top: 1.25rem; letter-spacing: 0.1em; }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="label">Deutsche Bahn / Zufallsbahnhof</div>
 
+  <div class="filter-bar">
+    <div class="filter-label">filter nach linie</div>
+    <button class="filter-btn all-btn active" onclick="toggleFilter('ALL')">Alle</button>
+    <button class="filter-btn" data-filter="ICE" onclick="toggleFilter('ICE')">ICE</button>
+    <button class="filter-btn" data-filter="EC" onclick="toggleFilter('EC')">EC</button>
+    <button class="filter-btn" data-filter="IC" onclick="toggleFilter('IC')">IC</button>
+    <button class="filter-btn" data-filter="RE" onclick="toggleFilter('RE')">RE</button>
+    <button class="filter-btn" data-filter="RB" onclick="toggleFilter('RB')">RB</button>
+  </div>
+
   <div class="card" id="card">
     <div class="ds100" id="ds100">— — —</div>
     <div class="station-name" id="name">wird geladen…</div>
-
     <div class="facts">
-      <div class="fact">
-        <div class="fact-label">Bundesland</div>
-        <div class="fact-value" id="state">—</div>
-      </div>
-      <div class="fact">
-        <div class="fact-label">Bahnhofskategorie</div>
-        <div class="fact-value hl" id="cat">—</div>
-      </div>
-      <div class="fact">
-        <div class="fact-label">Fernverkehr</div>
-        <div class="fact-value" id="fv">—</div>
-      </div>
-      <div class="fact">
-        <div class="fact-label">Typ</div>
-        <div class="fact-value" id="type">—</div>
-      </div>
+      <div class="fact"><div class="fact-label">Bundesland</div><div class="fact-value" id="state">—</div></div>
+      <div class="fact"><div class="fact-label">Kategorie</div><div class="fact-value hl" id="cat">—</div></div>
+      <div class="fact"><div class="fact-label">Fernverkehr</div><div class="fact-value" id="fv">—</div></div>
+      <div class="fact"><div class="fact-label">Typ</div><div class="fact-value" id="type">—</div></div>
     </div>
-
     <div class="divider">produktlinien</div>
     <div class="tags" id="products"></div>
-
     <div class="divider">nächste abfahrten</div>
-    <div class="departures-section" id="departures">
-      <div class="dep-loading">lade abfahrten…</div>
-    </div>
+    <div id="departures"><div class="dep-loading">lade abfahrten…</div></div>
   </div>
 
-  <button class="btn" id="btn" onclick="loadStation()">↻ Neuer Bahnhof</button>
+  <button class="btn" onclick="loadStation()">↻ Neuer Bahnhof</button>
   <div id="counter">—</div>
 </div>
 
 <script>
-// -------------------------------------------------------------------
-// STATIONSDATEN — 100+ Bahnhöfe mit korrekten EVA-IDs
-// Kategorie 1–7 laut DB-Schema (1 = größte Hubs, 7 = Kleinsthalte)
-// fv = Fernverkehrshalt (ICE/IC/EC planmäßig)
-// -------------------------------------------------------------------
+// products array: nur "echte" bahnprodukte — ICE EC IC RE RB (kein Bus, Tram, U, S, Schiff)
+// filter: alle / ICE / EC / IC / RE / RB
+// ein bahnhof taucht auf wenn er MINDESTENS EINEN der aktiven filtertypen bedient
+
 const stations = [
-  // --- Kategorie 1 ---
-  { name: "Hamburg Hbf",              ds100: "AH",    eva: "8002549", state: "Hamburg",                   cat: 1, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","RE","RB","S-Bahn","U-Bahn"] },
-  { name: "München Hbf",              ds100: "MH",    eva: "8000261", state: "Bayern",                    cat: 1, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","EC","RE","RB","S-Bahn","U-Bahn"] },
-  { name: "Berlin Hbf",               ds100: "BL",    eva: "8011160", state: "Berlin",                    cat: 1, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","EC","RE","S-Bahn"] },
-  { name: "Frankfurt (Main) Hbf",     ds100: "FF",    eva: "8000105", state: "Hessen",                    cat: 1, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","EC","RE","RB","S-Bahn","U-Bahn"] },
-  { name: "Köln Hbf",                 ds100: "KK",    eva: "8000207", state: "NRW",                       cat: 1, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","EC","RE","S-Bahn","U-Bahn"] },
-  { name: "Stuttgart Hbf",            ds100: "TS",    eva: "8000096", state: "Baden-Württemberg",         cat: 1, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","RE","RB","S-Bahn"] },
-  { name: "Düsseldorf Hbf",           ds100: "KD",    eva: "8000085", state: "NRW",                       cat: 1, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn","U-Bahn"] },
-  { name: "Leipzig Hbf",              ds100: "L",     eva: "8010205", state: "Sachsen",                   cat: 1, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","RE","RB","S-Bahn"] },
-  { name: "Nürnberg Hbf",             ds100: "NN",    eva: "8000284", state: "Bayern",                    cat: 1, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","EC","RE","RB","S-Bahn","U-Bahn"] },
-  { name: "Hannover Hbf",             ds100: "HH",    eva: "8000152", state: "Niedersachsen",             cat: 1, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","EC","RE","S-Bahn"] },
-  { name: "Dortmund Hbf",             ds100: "EDO",   eva: "8000080", state: "NRW",                       cat: 1, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn","U-Bahn"] },
-  { name: "Dresden Hbf",              ds100: "DDH",   eva: "8010085", state: "Sachsen",                   cat: 1, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","EC","IC","RE","S-Bahn"] },
+  // ── KAT 1 ──────────────────────────────────────────────────────────────────
+  { name:"Hamburg Hbf",              ds100:"AH",    eva:"8002549", state:"Hamburg",                 cat:1, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","RE","RB"] },
+  { name:"München Hbf",              ds100:"MH",    eva:"8000261", state:"Bayern",                  cat:1, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","EC","RE","RB"] },
+  { name:"Berlin Hbf",               ds100:"BL",    eva:"8011160", state:"Berlin",                  cat:1, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","EC","RE","RB"] },
+  { name:"Frankfurt (Main) Hbf",     ds100:"FF",    eva:"8000105", state:"Hessen",                  cat:1, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","EC","RE","RB"] },
+  { name:"Köln Hbf",                 ds100:"KK",    eva:"8000207", state:"NRW",                     cat:1, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","EC","RE","RB"] },
+  { name:"Stuttgart Hbf",            ds100:"TS",    eva:"8000096", state:"Baden-Württemberg",       cat:1, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","RE","RB"] },
+  { name:"Düsseldorf Hbf",           ds100:"KD",    eva:"8000085", state:"NRW",                     cat:1, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Leipzig Hbf",              ds100:"L",     eva:"8010205", state:"Sachsen",                 cat:1, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","RE","RB"] },
+  { name:"Nürnberg Hbf",             ds100:"NN",    eva:"8000284", state:"Bayern",                  cat:1, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","EC","RE","RB"] },
+  { name:"Hannover Hbf",             ds100:"HH",    eva:"8000152", state:"Niedersachsen",           cat:1, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","EC","RE","RB"] },
+  { name:"Dortmund Hbf",             ds100:"EDO",   eva:"8000080", state:"NRW",                     cat:1, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Dresden Hbf",              ds100:"DDH",   eva:"8010085", state:"Sachsen",                 cat:1, fv:true,  type:"Durchgangsbahnhof", products:["ICE","EC","IC","RE","RB"] },
 
-  // --- Kategorie 2 ---
-  { name: "Mannheim Hbf",             ds100: "RM",    eva: "8000244", state: "Baden-Württemberg",         cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","EC","RE","S-Bahn"] },
-  { name: "Karlsruhe Hbf",            ds100: "RK",    eva: "8000191", state: "Baden-Württemberg",         cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB","S-Bahn","Tram"] },
-  { name: "Freiburg (Breisgau) Hbf",  ds100: "RFB",   eva: "8000107", state: "Baden-Württemberg",         cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB","S-Bahn"] },
-  { name: "Ulm Hbf",                  ds100: "TU",    eva: "8000170", state: "Baden-Württemberg",         cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","EC","RE","RB"] },
-  { name: "Augsburg Hbf",             ds100: "MA",    eva: "8000013", state: "Bayern",                    cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB","Tram"] },
-  { name: "Regensburg Hbf",           ds100: "MR",    eva: "8000309", state: "Bayern",                    cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Würzburg Hbf",             ds100: "NW",    eva: "8000260", state: "Bayern",                    cat: 2, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","RE","RB"] },
-  { name: "Kassel-Wilhelmshöhe",      ds100: "KW",    eva: "8003200", state: "Hessen",                    cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","Tram"] },
-  { name: "Mainz Hbf",                ds100: "FMZ",   eva: "8000240", state: "Rheinland-Pfalz",           cat: 2, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Saarbrücken Hbf",          ds100: "SBB",   eva: "8000323", state: "Saarland",                  cat: 2, fv: true,  type: "Kopfbahnhof",        products: ["ICE","IC","RE","RB","S-Bahn"] },
-  { name: "Essen Hbf",                ds100: "EE",    eva: "8000098", state: "NRW",                       cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Bochum Hbf",               ds100: "EBO",   eva: "8000040", state: "NRW",                       cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Bielefeld Hbf",            ds100: "HBI",   eva: "8000036", state: "NRW",                       cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Bremen Hbf",               ds100: "HB",    eva: "8000050", state: "Bremen",                    cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Halle (Saale) Hbf",        ds100: "LH",    eva: "8010159", state: "Sachsen-Anhalt",            cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Magdeburg Hbf",            ds100: "LMG",   eva: "8010224", state: "Sachsen-Anhalt",            cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Erfurt Hbf",               ds100: "EF",    eva: "8010101", state: "Thüringen",                 cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Rostock Hbf",              ds100: "DR",    eva: "8010304", state: "Mecklenburg-Vorpommern",    cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Kiel Hbf",                 ds100: "AKI",   eva: "8000199", state: "Schleswig-Holstein",        cat: 2, fv: true,  type: "Kopfbahnhof",        products: ["IC","RE","RB"] },
+  // ── KAT 2 ──────────────────────────────────────────────────────────────────
+  { name:"Mannheim Hbf",             ds100:"RM",    eva:"8000244", state:"Baden-Württemberg",       cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","EC","RE","RB"] },
+  { name:"Karlsruhe Hbf",            ds100:"RK",    eva:"8000191", state:"Baden-Württemberg",       cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Freiburg (Breisgau) Hbf",  ds100:"RFB",   eva:"8000107", state:"Baden-Württemberg",       cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Ulm Hbf",                  ds100:"TU",    eva:"8000170", state:"Baden-Württemberg",       cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","EC","RE","RB"] },
+  { name:"Augsburg Hbf",             ds100:"MA",    eva:"8000013", state:"Bayern",                  cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Regensburg Hbf",           ds100:"MR",    eva:"8000309", state:"Bayern",                  cat:2, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Würzburg Hbf",             ds100:"NW",    eva:"8000260", state:"Bayern",                  cat:2, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","RE","RB"] },
+  { name:"Kassel-Wilhelmshöhe",      ds100:"KW",    eva:"8003200", state:"Hessen",                  cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Mainz Hbf",                ds100:"FMZ",   eva:"8000240", state:"Rheinland-Pfalz",         cat:2, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","RE","RB"] },
+  { name:"Saarbrücken Hbf",          ds100:"SBB",   eva:"8000323", state:"Saarland",                cat:2, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","RE","RB"] },
+  { name:"Essen Hbf",                ds100:"EE",    eva:"8000098", state:"NRW",                     cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Bochum Hbf",               ds100:"EBO",   eva:"8000040", state:"NRW",                     cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Bielefeld Hbf",            ds100:"HBI",   eva:"8000036", state:"NRW",                     cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Bremen Hbf",               ds100:"HB",    eva:"8000050", state:"Bremen",                  cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Halle (Saale) Hbf",        ds100:"LH",    eva:"8010159", state:"Sachsen-Anhalt",          cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Magdeburg Hbf",            ds100:"LMG",   eva:"8010224", state:"Sachsen-Anhalt",          cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Erfurt Hbf",               ds100:"EF",    eva:"8010101", state:"Thüringen",               cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Rostock Hbf",              ds100:"DR",    eva:"8010304", state:"Mecklenburg-Vorpommern",  cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Kiel Hbf",                 ds100:"AKI",   eva:"8000199", state:"Schleswig-Holstein",      cat:2, fv:true,  type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Berlin Ostbahnhof",        ds100:"BOS",   eva:"8010255", state:"Berlin",                  cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","EC","RE","RB"] },
+  { name:"München Ost",              ds100:"MO",    eva:"8000262", state:"Bayern",                  cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","EC","RE","RB"] },
 
-  // --- Kategorie 3 ---
-  { name: "Heidelberg Hbf",           ds100: "RHE",   eva: "8000156", state: "Baden-Württemberg",         cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Offenburg",                ds100: "ROG",   eva: "8000290", state: "Baden-Württemberg",         cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","TGV","RE","RB"] },
-  { name: "Tübingen Hbf",             ds100: "RTU",   eva: "8000141", state: "Baden-Württemberg",         cat: 3, fv: false, type: "Kopfbahnhof",        products: ["RE","RB"] },
-  { name: "Reutlingen Hbf",           ds100: "RRE",   eva: "8000316", state: "Baden-Württemberg",         cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Heilbronn Hbf",            ds100: "RHN",   eva: "8000158", state: "Baden-Württemberg",         cat: 3, fv: false, type: "Kopfbahnhof",        products: ["RE","RB","S-Bahn"] },
-  { name: "Pforzheim Hbf",            ds100: "RPF",   eva: "8000299", state: "Baden-Württemberg",         cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB","S-Bahn"] },
-  { name: "Konstanz",                 ds100: "RKN",   eva: "8003761", state: "Baden-Württemberg",         cat: 3, fv: false, type: "Kopfbahnhof",        products: ["IC","RE","RB"] },
-  { name: "Ingolstadt Hbf",           ds100: "MIN",   eva: "8000183", state: "Bayern",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","RE","RB"] },
-  { name: "Rosenheim",                ds100: "MRO",   eva: "8000315", state: "Bayern",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["EC","IC","RE","RB"] },
-  { name: "Passau Hbf",               ds100: "MPH",   eva: "8000298", state: "Bayern",                    cat: 3, fv: true,  type: "Kopfbahnhof",        products: ["EC","IC","RE","RB"] },
-  { name: "Bamberg",                  ds100: "NBM",   eva: "8000022", state: "Bayern",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Erlangen",                 ds100: "NEG",   eva: "8000095", state: "Bayern",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","RE","RB","S-Bahn"] },
-  { name: "Kempten (Allgäu) Hbf",     ds100: "MKA",   eva: "8000198", state: "Bayern",                    cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Lindau-Reutin",            ds100: "MLRE",  eva: "8003300", state: "Bayern",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["EC","RE","RB"] },
-  { name: "Lübeck Hbf",               ds100: "ALU",   eva: "8000237", state: "Schleswig-Holstein",        cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["IC","RE","RB","S-Bahn"] },
-  { name: "Chemnitz Hbf",             ds100: "DCH",   eva: "8010069", state: "Sachsen",                   cat: 3, fv: false, type: "Kopfbahnhof",        products: ["IC","RE","RB","Tram"] },
-  { name: "Jena Paradies",            ds100: "EJP",   eva: "8010181", state: "Thüringen",                 cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Münster (Westf.) Hbf",     ds100: "EMU",   eva: "8000263", state: "NRW",                       cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Wuppertal Hbf",            ds100: "EWP",   eva: "8000266", state: "NRW",                       cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["IC","RE","S-Bahn"] },
-  { name: "Aachen Hbf",               ds100: "KAC",   eva: "8000001", state: "NRW",                       cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Bonn Hbf",                 ds100: "KBO",   eva: "8000044", state: "NRW",                       cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","S-Bahn"] },
-  { name: "Braunschweig Hbf",         ds100: "HBS",   eva: "8000049", state: "Niedersachsen",             cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Osnabrück Hbf",            ds100: "HOB",   eva: "8000294", state: "Niedersachsen",             cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Göttingen",                ds100: "HG",    eva: "8000128", state: "Niedersachsen",             cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Wiesbaden Hbf",            ds100: "FWI",   eva: "8000250", state: "Hessen",                    cat: 3, fv: true,  type: "Kopfbahnhof",        products: ["IC","RE","S-Bahn"] },
-  { name: "Darmstadt Hbf",            ds100: "FDH",   eva: "8000068", state: "Hessen",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["IC","RE","S-Bahn"] },
-  { name: "Kaiserslautern Hbf",       ds100: "SKB",   eva: "8000189", state: "Rheinland-Pfalz",           cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Trier Hbf",                ds100: "STR",   eva: "8000090", state: "Rheinland-Pfalz",           cat: 3, fv: false, type: "Kopfbahnhof",        products: ["IC","RE","RB"] },
-  { name: "Koblenz Hbf",              ds100: "SKO",   eva: "8000206", state: "Rheinland-Pfalz",           cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Flensburg",                ds100: "AFL",   eva: "8000103", state: "Schleswig-Holstein",        cat: 3, fv: false, type: "Kopfbahnhof",        products: ["IC","RE","RB"] },
+  // ── KAT 3 ──────────────────────────────────────────────────────────────────
+  { name:"Heidelberg Hbf",           ds100:"RHE",   eva:"8000156", state:"Baden-Württemberg",       cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Offenburg",                ds100:"ROG",   eva:"8000290", state:"Baden-Württemberg",       cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Tübingen Hbf",             ds100:"RTU",   eva:"8000141", state:"Baden-Württemberg",       cat:3, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Reutlingen Hbf",           ds100:"RRE",   eva:"8000316", state:"Baden-Württemberg",       cat:3, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Heilbronn Hbf",            ds100:"RHN",   eva:"8000158", state:"Baden-Württemberg",       cat:3, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Pforzheim Hbf",            ds100:"RPF",   eva:"8000299", state:"Baden-Württemberg",       cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Konstanz",                 ds100:"RKN",   eva:"8003761", state:"Baden-Württemberg",       cat:3, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Villingen (Schwarzwald)",  ds100:"RVI",   eva:"8000194", state:"Baden-Württemberg",       cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Donaueschingen",           ds100:"RDE",   eva:"8000073", state:"Baden-Württemberg",       cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Singen (Hohentwiel)",      ds100:"RSI",   eva:"8000344", state:"Baden-Württemberg",       cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Ingolstadt Hbf",           ds100:"MIN",   eva:"8000183", state:"Bayern",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","RE","RB"] },
+  { name:"Rosenheim",                ds100:"MRO",   eva:"8000315", state:"Bayern",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["EC","IC","RE","RB"] },
+  { name:"Passau Hbf",               ds100:"MPH",   eva:"8000298", state:"Bayern",                  cat:3, fv:true,  type:"Kopfbahnhof",       products:["EC","IC","RE","RB"] },
+  { name:"Bamberg",                  ds100:"NBM",   eva:"8000022", state:"Bayern",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Erlangen",                 ds100:"NEG",   eva:"8000095", state:"Bayern",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","RE","RB"] },
+  { name:"Kempten (Allgäu) Hbf",    ds100:"MKA",   eva:"8000198", state:"Bayern",                  cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Lindau-Reutin",            ds100:"MLRE",  eva:"8003300", state:"Bayern",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["EC","RE","RB"] },
+  { name:"Lübeck Hbf",               ds100:"ALU",   eva:"8000237", state:"Schleswig-Holstein",      cat:3, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Chemnitz Hbf",             ds100:"DCH",   eva:"8010069", state:"Sachsen",                 cat:3, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Jena Paradies",            ds100:"EJP",   eva:"8010181", state:"Thüringen",               cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Münster (Westf.) Hbf",     ds100:"EMU",   eva:"8000263", state:"NRW",                     cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Wuppertal Hbf",            ds100:"EWP",   eva:"8000266", state:"NRW",                     cat:3, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Aachen Hbf",               ds100:"KAC",   eva:"8000001", state:"NRW",                     cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Bonn Hbf",                 ds100:"KBO",   eva:"8000044", state:"NRW",                     cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Braunschweig Hbf",         ds100:"HBS",   eva:"8000049", state:"Niedersachsen",           cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Osnabrück Hbf",            ds100:"HOB",   eva:"8000294", state:"Niedersachsen",           cat:3, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Göttingen",                ds100:"HG",    eva:"8000128", state:"Niedersachsen",           cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Wiesbaden Hbf",            ds100:"FWI",   eva:"8000250", state:"Hessen",                  cat:3, fv:true,  type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Darmstadt Hbf",            ds100:"FDH",   eva:"8000068", state:"Hessen",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Kaiserslautern Hbf",       ds100:"SKB",   eva:"8000189", state:"Rheinland-Pfalz",         cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Trier Hbf",                ds100:"STR",   eva:"8000090", state:"Rheinland-Pfalz",         cat:3, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Koblenz Hbf",              ds100:"SKO",   eva:"8000206", state:"Rheinland-Pfalz",         cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Flensburg",                ds100:"AFL",   eva:"8000103", state:"Schleswig-Holstein",      cat:3, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Wolfsburg Hbf",            ds100:"HWO",   eva:"8000258", state:"Niedersachsen",           cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Paderborn Hbf",            ds100:"EPB",   eva:"8000296", state:"NRW",                     cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Hamburg-Altona",           ds100:"AAS",   eva:"8002553", state:"Hamburg",                 cat:2, fv:true,  type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Köln Messe/Deutz",         ds100:"KKMD",  eva:"8003368", state:"NRW",                     cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Frankfurt (Main) Süd",     ds100:"FFS",   eva:"8000106", state:"Hessen",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Berlin Gesundbrunnen",     ds100:"BGS",   eva:"8011102", state:"Berlin",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Weimar",                   ds100:"EWM",   eva:"8010373", state:"Thüringen",               cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Hildesheim Hbf",           ds100:"HHI",   eva:"8000169", state:"Niedersachsen",           cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Siegen Hbf",               ds100:"ESI",   eva:"8000343", state:"NRW",                     cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"München-Pasing",           ds100:"MPS",   eva:"8004128", state:"Bayern",                  cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Stralsund Hbf",            ds100:"DST",   eva:"8010355", state:"Mecklenburg-Vorpommern",  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Garmisch-Partenkirchen",   ds100:"MGP",   eva:"8000122", state:"Bayern",                  cat:3, fv:false, type:"Kopfbahnhof",       products:["EC","RE","RB"] },
+  { name:"Hof Hbf",                  ds100:"NHF",   eva:"8000169", state:"Bayern",                  cat:3, fv:true,  type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Neustadt (Weinstr.) Hbf",  ds100:"SNW",   eva:"8000280", state:"Rheinland-Pfalz",         cat:3, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Ludwigshafen (Rhein) Hbf", ds100:"FLH",   eva:"8000236", state:"Rheinland-Pfalz",         cat:3, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
 
-  // --- Kategorie 4 ---
-  { name: "Ravensburg",               ds100: "MRA",   eva: "8000311", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Friedrichshafen Stadt",    ds100: "TFR",   eva: "8003420", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Aalen Hbf",                ds100: "TAA",   eva: "8000003", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Kopfbahnhof",        products: ["RE","RB"] },
-  { name: "Crailsheim",               ds100: "TCR",   eva: "8000063", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Schwäbisch Hall-Hessental",ds100: "TSHL",  eva: "8004178", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Horb (Neckar)",            ds100: "THN",   eva: "8000176", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Villingen (Schwarzwald)",  ds100: "RVI",   eva: "8000194", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Donaueschingen",           ds100: "RDE",   eva: "8000073", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Sigmaringen",              ds100: "TSI",   eva: "8000346", state: "Baden-Württemberg",         cat: 4, fv: false, type: "Kopfbahnhof",        products: ["RE","RB"] },
-  { name: "Memmingen",                ds100: "MME",   eva: "8000248", state: "Bayern",                    cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Landshut (Bay) Hbf",       ds100: "MLL",   eva: "8000227", state: "Bayern",                    cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Straubing",                ds100: "MST",   eva: "8000357", state: "Bayern",                    cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Schwandorf",               ds100: "MSW",   eva: "8000335", state: "Bayern",                    cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Hof Hbf",                  ds100: "NHF",   eva: "8000169", state: "Bayern",                    cat: 4, fv: true,  type: "Kopfbahnhof",        products: ["IC","RE","RB"] },
-  { name: "Weimar",                   ds100: "EWM",   eva: "8010373", state: "Thüringen",                 cat: 4, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE"] },
+  // ── KAT 4 ──────────────────────────────────────────────────────────────────
+  { name:"Aalen Hbf",                ds100:"TAA",   eva:"8000003", state:"Baden-Württemberg",       cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Crailsheim",               ds100:"TCR",   eva:"8000063", state:"Baden-Württemberg",       cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Schwäbisch Hall-Hessental",ds100:"TSHL",  eva:"8004178", state:"Baden-Württemberg",       cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Horb (Neckar)",            ds100:"THN",   eva:"8000176", state:"Baden-Württemberg",       cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Sigmaringen",              ds100:"TSI",   eva:"8000346", state:"Baden-Württemberg",       cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Ravensburg",               ds100:"MRA",   eva:"8000311", state:"Baden-Württemberg",       cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Friedrichshafen Stadt",    ds100:"TFR",   eva:"8003420", state:"Baden-Württemberg",       cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Friedrichshafen Hafen",    ds100:"TFRH",  eva:"8003421", state:"Baden-Württemberg",       cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Memmingen",                ds100:"MME",   eva:"8000248", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Landshut (Bay) Hbf",       ds100:"MLL",   eva:"8000227", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Straubing",                ds100:"MST",   eva:"8000357", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Schwandorf",               ds100:"MSW",   eva:"8000335", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Treuchtlingen",            ds100:"NTR",   eva:"8000378", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Neu-Ulm",                  ds100:"GNU",   eva:"8000271", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Weiden (Oberpf)",          ds100:"MWE",   eva:"8000388", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Bayreuth Hbf",             ds100:"NBT",   eva:"8000027", state:"Bayern",                  cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Ansbach",                  ds100:"NAN",   eva:"8000010", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Neumarkt (Oberpf)",        ds100:"MNM",   eva:"8000272", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Neumünster",               ds100:"ANM",   eva:"8000270", state:"Schleswig-Holstein",      cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Greifswald",               ds100:"DGW",   eva:"8010133", state:"Mecklenburg-Vorpommern",  cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Schwerin Hbf",             ds100:"DSW",   eva:"8010334", state:"Mecklenburg-Vorpommern",  cat:4, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Neubrandenburg",           ds100:"DNB",   eva:"8010266", state:"Mecklenburg-Vorpommern",  cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Cottbus Hbf",              ds100:"BCOT",  eva:"8010067", state:"Brandenburg",             cat:4, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Frankfurt (Oder)",         ds100:"BFO",   eva:"8010109", state:"Brandenburg",             cat:4, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Dessau Hbf",               ds100:"LDE",   eva:"8010077", state:"Sachsen-Anhalt",          cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Zwickau (Sachs) Hbf",      ds100:"DZW",   eva:"8010405", state:"Sachsen",                 cat:4, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Görlitz",                  ds100:"DGO",   eva:"8010131", state:"Sachsen",                 cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Nordhausen",               ds100:"ENH",   eva:"8010269", state:"Thüringen",               cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Eisenach",                 ds100:"EEA",   eva:"8010097", state:"Thüringen",               cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Fulda",                    ds100:"FFU",   eva:"8000111", state:"Hessen",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Marburg (Lahn)",           ds100:"FMB",   eva:"8000246", state:"Hessen",                  cat:3, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Gießen",                   ds100:"FGI",   eva:"8000119", state:"Hessen",                  cat:3, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Bad Homburg",              ds100:"FBH",   eva:"8000028", state:"Hessen",                  cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Limburg (Lahn) Süd",       ds100:"FLS",   eva:"8000231", state:"Hessen",                  cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","RE","RB"] },
+  { name:"Montabaur",                ds100:"SMO",   eva:"8000255", state:"Rheinland-Pfalz",         cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE"] },
+  { name:"Andernach",                ds100:"SAN",   eva:"8000011", state:"Rheinland-Pfalz",         cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Neuwied",                  ds100:"SNE",   eva:"8000276", state:"Rheinland-Pfalz",         cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Lüneburg",                 ds100:"HLG",   eva:"8000238", state:"Niedersachsen",           cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Celle",                    ds100:"HCE",   eva:"8000057", state:"Niedersachsen",           cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Uelzen",                   ds100:"HU",    eva:"8000085", state:"Niedersachsen",           cat:4, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Stade",                    ds100:"ASTAD", eva:"8000349", state:"Niedersachsen",           cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Niebüll",                  ds100:"ANI",   eva:"8000275", state:"Schleswig-Holstein",      cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Husum",                    ds100:"AHU",   eva:"8000178", state:"Schleswig-Holstein",      cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Heide (Holstein)",         ds100:"AHE",   eva:"8000155", state:"Schleswig-Holstein",      cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Westerland (Sylt)",        ds100:"AWS",   eva:"8000396", state:"Schleswig-Holstein",      cat:4, fv:true,  type:"Kopfbahnhof",       products:["IC","RE","RB"] },
 
-  // --- Kategorie 5 ---
-  { name: "Freudenstadt Hbf",         ds100: "TFS",   eva: "8001534", state: "Baden-Württemberg",         cat: 5, fv: false, type: "Kopfbahnhof",        products: ["RB"] },
-  { name: "Nagold",                   ds100: "TNG",   eva: "8005362", state: "Baden-Württemberg",         cat: 6, fv: false, type: "Durchgangsbahnhof",  products: ["RB"] },
-  { name: "Rottweil",                 ds100: "TRO",   eva: "8000320", state: "Baden-Württemberg",         cat: 5, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
-  { name: "Bad Wildbad Kurpark",      ds100: "TBWK",  eva: "8000030", state: "Baden-Württemberg",         cat: 5, fv: false, type: "Kopfbahnhof",        products: ["RB"] },
-  { name: "Wörth (Rhein) Hbf",        ds100: "RWO",   eva: "8000276", state: "Rheinland-Pfalz",           cat: 5, fv: false, type: "Kopfbahnhof",        products: ["S-Bahn"] },
-  { name: "Neustadt (Schwarzwald)",   ds100: "RNS",   eva: "8000273", state: "Baden-Württemberg",         cat: 5, fv: false, type: "Kopfbahnhof",        products: ["RB"] },
-  { name: "Titisee",                  ds100: "RTI",   eva: "8005685", state: "Baden-Württemberg",         cat: 5, fv: false, type: "Durchgangsbahnhof",  products: ["RB"] },
-  { name: "Singen (Hohentwiel)",      ds100: "RSI",   eva: "8000344", state: "Baden-Württemberg",         cat: 5, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Lindau Hbf",               ds100: "ML",    eva: "8000230", state: "Bayern",                    cat: 5, fv: false, type: "Kopfbahnhof",        products: ["EC","RE","RB"] },
-  { name: "Füssen",                   ds100: "MFU",   eva: "8000113", state: "Bayern",                    cat: 5, fv: false, type: "Kopfbahnhof",        products: ["RB"] },
-  { name: "Mittenwald",               ds100: "MMW",   eva: "8000255", state: "Bayern",                    cat: 5, fv: false, type: "Kopfbahnhof",        products: ["RB"] },
-  { name: "Berchtesgaden Hbf",        ds100: "MBH",   eva: "8000031", state: "Bayern",                    cat: 5, fv: false, type: "Kopfbahnhof",        products: ["RB"] },
-  { name: "Stralsund Hbf",            ds100: "DST",   eva: "8010355", state: "Mecklenburg-Vorpommern",    cat: 5, fv: true,  type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Binz (Rügen)",             ds100: "DBZ",   eva: "8010041", state: "Mecklenburg-Vorpommern",    cat: 6, fv: false, type: "Kopfbahnhof",        products: ["RB"] },
-
-  // --- Sonstige / Interessante ---
-  { name: "Berlin Ostbahnhof",        ds100: "BOS",   eva: "8010255", state: "Berlin",                    cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","EC","RE","S-Bahn"] },
-  { name: "Berlin Gesundbrunnen",     ds100: "BGS",   eva: "8011102", state: "Berlin",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn","U-Bahn"] },
-  { name: "Hamburg-Altona",           ds100: "AAS",   eva: "8002553", state: "Hamburg",                   cat: 2, fv: true,  type: "Kopfbahnhof",        products: ["IC","RE","S-Bahn"] },
-  { name: "Hamburg Dammtor",          ds100: "ADT",   eva: "8002548", state: "Hamburg",                   cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","S-Bahn"] },
-  { name: "Köln Messe/Deutz",         ds100: "KD",    eva: "8003368", state: "NRW",                       cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","S-Bahn"] },
-  { name: "Frankfurt (Main) Süd",     ds100: "FFS",   eva: "8000106", state: "Hessen",                    cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["IC","RE","S-Bahn"] },
-  { name: "München-Pasing",           ds100: "MPS",   eva: "8004128", state: "Bayern",                    cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","S-Bahn"] },
-  { name: "München Ost",              ds100: "MO",    eva: "8000262", state: "Bayern",                    cat: 2, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","EC","RE","S-Bahn"] },
-  { name: "Wolfsburg Hbf",            ds100: "HWO",   eva: "8000258", state: "Niedersachsen",             cat: 3, fv: true,  type: "Durchgangsbahnhof",  products: ["ICE","IC","RE","RB"] },
-  { name: "Hildesheim Hbf",           ds100: "HHI",   eva: "8000169", state: "Niedersachsen",             cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Paderborn Hbf",            ds100: "EPB",   eva: "8000296", state: "NRW",                       cat: 3, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Siegen Hbf",               ds100: "ESI",   eva: "8000343", state: "NRW",                       cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Garmisch-Partenkirchen",   ds100: "MGP",   eva: "8000122", state: "Bayern",                    cat: 4, fv: false, type: "Kopfbahnhof",        products: ["EC","RE","RB"] },
-  { name: "Treuchtlingen",            ds100: "NTR",   eva: "8000378", state: "Bayern",                    cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["IC","RE","RB"] },
-  { name: "Neu-Ulm",                  ds100: "GNU",   eva: "8000271", state: "Bayern",                    cat: 4, fv: false, type: "Durchgangsbahnhof",  products: ["RE","RB"] },
+  // ── KAT 5/6 ────────────────────────────────────────────────────────────────
+  { name:"Freudenstadt Hbf",         ds100:"TFS",   eva:"8001534", state:"Baden-Württemberg",       cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Nagold",                   ds100:"TNG",   eva:"8005362", state:"Baden-Württemberg",       cat:6, fv:false, type:"Durchgangsbahnhof", products:["RB"] },
+  { name:"Rottweil",                 ds100:"TRO",   eva:"8000320", state:"Baden-Württemberg",       cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Neustadt (Schwarzwald)",   ds100:"RNS",   eva:"8000273", state:"Baden-Württemberg",       cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Titisee",                  ds100:"RTI",   eva:"8005685", state:"Baden-Württemberg",       cat:5, fv:false, type:"Durchgangsbahnhof", products:["RB"] },
+  { name:"Lindau Hbf",               ds100:"ML",    eva:"8000230", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["EC","RE","RB"] },
+  { name:"Füssen",                   ds100:"MFU",   eva:"8000113", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Mittenwald",               ds100:"MMW",   eva:"8000255", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Berchtesgaden Hbf",        ds100:"MBH",   eva:"8000031", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Binz (Rügen)",             ds100:"DBZ",   eva:"8010041", state:"Mecklenburg-Vorpommern",  cat:6, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Oberstdorf",               ds100:"MOD",   eva:"8000292", state:"Bayern",                  cat:5, fv:true,  type:"Kopfbahnhof",       products:["IC","RB"] },
+  { name:"Immenstadt (Allgäu)",      ds100:"MIM",   eva:"8000180", state:"Bayern",                  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Sonthofen",                ds100:"MSO",   eva:"8000348", state:"Bayern",                  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Bad Tölz",                 ds100:"MBT",   eva:"8000030", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Miesbach",                 ds100:"MMB",   eva:"8000251", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Weilheim (Oberbay)",       ds100:"MWM",   eva:"8000392", state:"Bayern",                  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RB"] },
+  { name:"Schongau",                 ds100:"MSC",   eva:"8000336", state:"Bayern",                  cat:6, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Buchloe",                  ds100:"MBU",   eva:"8000053", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Kaufbeuren",               ds100:"MKF",   eva:"8000194", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Donauwörth",               ds100:"MDW",   eva:"8000074", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Nördlingen",               ds100:"MNO",   eva:"8000283", state:"Bayern",                  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RB"] },
+  { name:"Dinkelsbühl Dombühl",      ds100:"NDO",   eva:"8000072", state:"Bayern",                  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RB"] },
+  { name:"Simbach (Inn)",            ds100:"MSI",   eva:"8000345", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Mühldorf (Oberbay)",       ds100:"MMF",   eva:"8000262", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Freilassing",              ds100:"MFL",   eva:"8000108", state:"Bayern",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Salzburg Hbf",             ds100:"–",     eva:"8100002", state:"Österreich",              cat:2, fv:true,  type:"Durchgangsbahnhof", products:["ICE","EC","IC","RE","RB"] },
+  { name:"Innsbruck Hbf",            ds100:"–",     eva:"8100173", state:"Österreich",              cat:2, fv:true,  type:"Durchgangsbahnhof", products:["EC","IC","RE","RB"] },
+  { name:"Bregenz",                  ds100:"–",     eva:"8100085", state:"Österreich",              cat:4, fv:true,  type:"Durchgangsbahnhof", products:["EC","RE","RB"] },
+  { name:"Basel Bad Bf",             ds100:"–",     eva:"8098160", state:"Schweiz",                 cat:3, fv:true,  type:"Kopfbahnhof",       products:["ICE","IC","EC","RE","RB"] },
+  { name:"Westerland (Sylt)",        ds100:"AWS",   eva:"8000396", state:"Schleswig-Holstein",      cat:4, fv:true,  type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"St. Peter-Ording",         ds100:"ASPO",  eva:"8000348", state:"Schleswig-Holstein",      cat:5, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Rendsburg",                ds100:"ARE",   eva:"8000313", state:"Schleswig-Holstein",      cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Bad Oldesloe",             ds100:"ABO",   eva:"8000030", state:"Schleswig-Holstein",      cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Wismar",                   ds100:"DWI",   eva:"8010398", state:"Mecklenburg-Vorpommern",  cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Güstrow",                  ds100:"DGU",   eva:"8010143", state:"Mecklenburg-Vorpommern",  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Waren (Müritz)",           ds100:"DWA",   eva:"8010383", state:"Mecklenburg-Vorpommern",  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Pasewalk",                 ds100:"DPA",   eva:"8010288", state:"Mecklenburg-Vorpommern",  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Anklam",                   ds100:"DAN",   eva:"8010011", state:"Mecklenburg-Vorpommern",  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Usedom (Seebad)",          ds100:"DUS",   eva:"8010379", state:"Mecklenburg-Vorpommern",  cat:6, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Heringsdorf",              ds100:"DHD",   eva:"8010161", state:"Mecklenburg-Vorpommern",  cat:6, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Neuruppin West",           ds100:"BNW",   eva:"8010268", state:"Brandenburg",             cat:5, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Prenzlau",                 ds100:"BPR",   eva:"8010297", state:"Brandenburg",             cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Eberswalde Hbf",           ds100:"BEB",   eva:"8010093", state:"Brandenburg",             cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Oranienburg",              ds100:"BOR",   eva:"8010280", state:"Brandenburg",             cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Brandenburg (Havel) Hbf",  ds100:"BBH",   eva:"8010045", state:"Brandenburg",             cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Lutherstadt Wittenberg",   ds100:"LWB",   eva:"8010222", state:"Sachsen-Anhalt",          cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","RE","RB"] },
+  { name:"Lutherstadt Eisleben",     ds100:"LE",    eva:"8010218", state:"Sachsen-Anhalt",          cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Quedlinburg",              ds100:"LQU",   eva:"8010303", state:"Sachsen-Anhalt",          cat:5, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Wernigerode",              ds100:"LWE",   eva:"8010393", state:"Sachsen-Anhalt",          cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Merseburg",                ds100:"LMB",   eva:"8010232", state:"Sachsen-Anhalt",          cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Naumburg (Saale) Hbf",     ds100:"LNA",   eva:"8010257", state:"Sachsen-Anhalt",          cat:4, fv:true,  type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Zeitz",                    ds100:"LZE",   eva:"8010401", state:"Sachsen-Anhalt",          cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Meißen",                   ds100:"DME",   eva:"8010228", state:"Sachsen",                 cat:4, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Pirna",                    ds100:"DPI",   eva:"8010292", state:"Sachsen",                 cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Bad Schandau",             ds100:"DBS",   eva:"8010024", state:"Sachsen",                 cat:4, fv:true,  type:"Durchgangsbahnhof", products:["EC","RE","RB"] },
+  { name:"Freiberg (Sachs)",         ds100:"DFB",   eva:"8010110", state:"Sachsen",                 cat:4, fv:false, type:"Durchgangsbahnhof", products:["RE","RB"] },
+  { name:"Plauen (Vogtl) ob Bf",     ds100:"DPL",   eva:"8010293", state:"Sachsen",                 cat:4, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Gera Hbf",                 ds100:"EGH",   eva:"8010120", state:"Thüringen",               cat:4, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Saalfeld (Saale)",         ds100:"ESF",   eva:"8010320", state:"Thüringen",               cat:4, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Sonneberg (Thür) Hbf",     ds100:"ESO",   eva:"8010350", state:"Thüringen",               cat:5, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Meiningen",                ds100:"EME",   eva:"8010229", state:"Thüringen",               cat:5, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Bad Hersfeld",             ds100:"FBH",   eva:"8000025", state:"Hessen",                  cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Bebra",                    ds100:"FBE",   eva:"8000031", state:"Hessen",                  cat:4, fv:false, type:"Durchgangsbahnhof", products:["IC","RE","RB"] },
+  { name:"Hanau Hbf",                ds100:"FHH",   eva:"8000150", state:"Hessen",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Aschaffenburg Hbf",        ds100:"FAB",   eva:"8000011", state:"Bayern",                  cat:3, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Miltenberg",               ds100:"NMI",   eva:"8000252", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RB"] },
+  { name:"Schweinfurt Hbf",          ds100:"NSW",   eva:"8000340", state:"Bayern",                  cat:4, fv:false, type:"Kopfbahnhof",       products:["IC","RE","RB"] },
+  { name:"Bad Kissingen",            ds100:"NBK",   eva:"8000024", state:"Bayern",                  cat:5, fv:false, type:"Kopfbahnhof",       products:["RE","RB"] },
+  { name:"Coburg",                   ds100:"NCO",   eva:"8000061", state:"Bayern",                  cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","RE","RB"] },
+  { name:"Lichtenfels",              ds100:"NLI",   eva:"8000232", state:"Bayern",                  cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","IC","RE","RB"] },
+  { name:"Neustadt (Aisch)",         ds100:"NNA",   eva:"8000277", state:"Bayern",                  cat:5, fv:false, type:"Durchgangsbahnhof", products:["RB"] },
+  { name:"Günzburg",                 ds100:"MGZ",   eva:"8000143", state:"Bayern",                  cat:4, fv:true,  type:"Durchgangsbahnhof", products:["ICE","RE","RB"] },
 ];
 
-// --- State ---
-let seen = JSON.parse(localStorage.getItem('zb_seen') || '[]');
-let current = null;
+// ── Filter state ─────────────────────────────────────────────────────────────
+let activeFilters = new Set(); // leer = alle
+let seen = JSON.parse(localStorage.getItem('zb_seen_v2') || '[]');
 
-// --- Helpers ---
-function timeStr(isoStr) {
-  if (!isoStr) return '?';
-  const d = new Date(isoStr);
-  return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+function getFilteredPool() {
+  const all = activeFilters.size === 0;
+  return stations.filter(s => {
+    const notSeen = !seen.includes(s.eva);
+    const matches = all || s.products.some(p => activeFilters.has(p));
+    return notSeen && matches;
+  });
 }
 
-function lineClass(name) {
-  const n = (name || '').toLowerCase();
-  if (n.startsWith('ice')) return 'ice';
-  if (n.startsWith('ec'))  return 'ec';
-  if (n.startsWith('ic'))  return 'ic';
-  if (n.startsWith('re'))  return 're';
-  if (n.startsWith('rb') || n.startsWith('bus')) return 'rb';
-  if (n.startsWith('s'))   return 's';
-  if (n.startsWith('u'))   return 'u';
-  return '';
+function toggleFilter(type) {
+  if (type === 'ALL') {
+    activeFilters.clear();
+  } else {
+    if (activeFilters.has(type)) {
+      activeFilters.delete(type);
+    } else {
+      activeFilters.add(type);
+    }
+  }
+  updateFilterUI();
+  loadStation();
 }
 
-function productTag(p) {
-  const fvLines = ['ICE','EC','IC','TGV'];
-  const isFv = fvLines.includes(p);
-  return `<span class="tag${isFv ? ' fv' : ''}">${p}</span>`;
+function updateFilterUI() {
+  const allBtn = document.querySelector('.all-btn');
+  const allActive = activeFilters.size === 0;
+  allBtn.classList.toggle('active', allActive);
+  document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+    btn.classList.toggle('active', activeFilters.has(btn.dataset.filter));
+  });
 }
 
-// --- Load station ---
+// ── Station loader ────────────────────────────────────────────────────────────
 function loadStation() {
   const card = document.getElementById('card');
   card.classList.add('loading');
 
   setTimeout(() => {
-    let pool = stations.filter(s => !seen.includes(s.eva));
+    let pool = getFilteredPool();
+
     if (pool.length === 0) {
-      seen = [];
-      localStorage.setItem('zb_seen', '[]');
-      pool = [...stations];
+      // alle gesehen → reset für aktuellen filter
+      const filterList = activeFilters.size === 0
+        ? stations.map(s => s.eva)
+        : stations.filter(s => s.products.some(p => activeFilters.has(p))).map(s => s.eva);
+      seen = seen.filter(e => !filterList.includes(e));
+      localStorage.setItem('zb_seen_v2', JSON.stringify(seen));
+      pool = getFilteredPool();
+    }
+
+    if (pool.length === 0) {
+      card.classList.remove('loading');
+      document.getElementById('name').textContent = 'kein bahnhof gefunden';
+      document.getElementById('departures').innerHTML = '';
+      return;
     }
 
     const s = pool[Math.floor(Math.random() * pool.length)];
-    current = s;
     seen.push(s.eva);
-    localStorage.setItem('zb_seen', JSON.stringify(seen));
+    localStorage.setItem('zb_seen_v2', JSON.stringify(seen));
 
     document.getElementById('ds100').textContent = `DS100 ${s.ds100} · EVA ${s.eva}`;
     document.getElementById('name').textContent = s.name;
@@ -466,62 +479,62 @@ function loadStation() {
       ? '<span class="yes">✓ Ja</span>'
       : '<span class="no">✗ Nein</span>';
     document.getElementById('type').textContent = s.type;
-    document.getElementById('products').innerHTML = s.products.map(productTag).join('');
 
-    document.getElementById('counter').textContent =
-      `${seen.length} von ${stations.length} bahnhöfen aufgedeckt`;
+    const fvLines = ['ICE','EC','IC'];
+    document.getElementById('products').innerHTML = s.products
+      .map(p => `<span class="tag${fvLines.includes(p) ? ' fv' : ''}">${p}</span>`)
+      .join('');
+
+    const total = stations.filter(s2 => activeFilters.size === 0 || s2.products.some(p => activeFilters.has(p))).length;
+    const seenInFilter = seen.filter(e => stations.find(s2 => s2.eva === e && (activeFilters.size === 0 || s2.products.some(p => activeFilters.has(p))))).length;
+    document.getElementById('counter').textContent = `${seenInFilter} von ${total} bahnhöfen aufgedeckt`;
 
     card.classList.remove('loading');
     loadDepartures(s.eva);
   }, 150);
 }
 
-// --- Load departures ---
+// ── Departures ────────────────────────────────────────────────────────────────
+function timeStr(iso) {
+  if (!iso) return '?';
+  return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+}
+
+function lineClass(name) {
+  const n = (name || '').toLowerCase();
+  if (n.startsWith('ice')) return 'ice';
+  if (n.startsWith('ec'))  return 'ec';
+  if (n.startsWith('ic'))  return 'ic';
+  if (n.startsWith('re'))  return 're';
+  return 'rb';
+}
+
 async function loadDepartures(evaId) {
   const el = document.getElementById('departures');
   el.innerHTML = '<div class="dep-loading">lade abfahrten…</div>';
-
   try {
     const res = await fetch(`/api/departures?evaId=${evaId}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const deps = await res.json();
-
-    if (!deps.length) {
-      el.innerHTML = '<div class="dep-empty">keine abfahrten gefunden</div>';
-      return;
-    }
-
+    if (!deps.length) { el.innerHTML = '<div class="dep-empty">keine abfahrten</div>'; return; }
     el.innerHTML = deps.map(d => {
       const planned = timeStr(d.when);
       const delayMin = d.delay ? Math.round(d.delay / 60) : 0;
-      let timeClass = 'ontime';
-      let timeDisplay = planned;
-
-      if (d.cancelled) {
-        timeClass = 'cancelled';
-        timeDisplay = planned;
-      } else if (delayMin > 3) {
-        timeClass = 'delayed';
-        timeDisplay = `${planned} +${delayMin}`;
-      }
-
-      const plat = d.platform ? `Gl. ${d.platform}` : '';
-      const lc = lineClass(d.line);
-
-      return `
-        <div class="dep-row">
-          <span class="dep-line ${lc}">${d.line}</span>
-          <span class="dep-direction">${d.direction}</span>
-          <span class="dep-time ${timeClass}">${timeDisplay}</span>
-          <span class="dep-platform">${plat}</span>
-        </div>`;
+      let tc = 'ontime', td = planned;
+      if (d.cancelled) { tc = 'cancelled'; }
+      else if (delayMin > 3) { tc = 'delayed'; td = `${planned} +${delayMin}`; }
+      return `<div class="dep-row">
+        <span class="dep-line ${lineClass(d.line)}">${d.line}</span>
+        <span class="dep-direction">${d.direction}</span>
+        <span class="dep-time ${tc}">${td}</span>
+        <span class="dep-platform">${d.platform ? 'Gl. ' + d.platform : ''}</span>
+      </div>`;
     }).join('');
-  } catch (err) {
-    el.innerHTML = `<div class="dep-error">abfahrten nicht verfügbar</div>`;
+  } catch {
+    el.innerHTML = '<div class="dep-error">abfahrten nicht verfügbar</div>';
   }
 }
 
-// --- Init ---
 loadStation();
 </script>
 </body>
