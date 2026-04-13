@@ -1,0 +1,8 @@
+{
+  "name": "zufallsbahnhof",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "db-vendo-client": "^6.0.0"
+  }
+}
